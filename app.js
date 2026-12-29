@@ -15,13 +15,21 @@ let language = 'en'
 
 // English copy lives in the document. Keep both versions in memory for instant switching.
 const en = {
-  placeholder: 'Placeholder artwork', failed: 'Image unavailable', view: 'Enlarge',
-  lake: 'A lakeside bench at dusk', rain: 'A streetlight in the rain',
-  hills: 'First light over the hills', window: 'An open window in the afternoon',
+  failed: 'Image unavailable', view: 'Enlarge',
+  trail: 'A traveler on a forest path in shafts of golden light',
+  station: 'A lone traveler under a lamp at a mountain railway station',
+  overlook: 'A hiker looking out over a lake at sunset',
+  sill: 'A mug and an open book beside a rain-streaked window',
+  glade: 'A wooden bridge over a sunlit woodland stream',
+  lake: 'An empty bench at the water’s edge at dusk',
+  rain: 'A streetlamp reflected on an empty road in the rain',
+  hills: 'The sun rising over wildflowers and distant mountains',
+  window: 'Afternoon light coming through an open window',
+  forest: 'A narrow trail toward the distant valley',
   soundOff: 'Sound off', soundOn: 'Sound on', soundError: 'Audio unavailable',
   network: 'Network', address: 'Wallet address', copy: 'Copy address',
-  tonWarning: 'Send TON only on the TON network. Select TON in your wallet before sending.',
-  usdtWarning: 'Send USDT only on TRON (TRC20). Select TRC20 in your wallet. Using an incompatible network may result in lost funds.',
+  tonWarning: 'Scan the QR code or copy the address. Send only TON on the TON network. Verify the address in your wallet first.',
+  usdtWarning: 'Scan or copy the address. Send only USDT on TRON (TRC20). Check the address and network to avoid losing funds.',
   copied: 'Address copied', cardCopied: 'Card number copied',
   copyError: 'Copy failed. Select and copy the highlighted number or address manually.',
   qrFailed: 'QR unavailable. Use the address instead.'
@@ -32,15 +40,26 @@ const fa = {
   tag1: 'گاهی آرام‌ترین مسیرها،', tag2: 'عمیق‌ترین خاطرات را در خود پنهان کرده‌اند.',
   explore: 'آشنایی با بازی', donate: 'حمایت از سازنده', scroll: 'رفتن به معرفی بازی',
   soundOff: 'صدا خاموش', soundOn: 'صدا روشن', soundError: 'پخش صدا ممکن نیست',
-  placeholder: 'تصویر جایگزین', failed: 'تصویر در دسترس نیست', view: 'بزرگ‌نمایی',
+  world: 'دنیای بازی', navFeatures: 'ویژگی‌ها', scrollDown: 'پایین برو', switcher: 'صحنه‌های آغازین',
+  prevFrame: 'صحنهٔ قبلی', nextFrame: 'صحنهٔ بعدی', telegramLink: 'تلگرام',
+  failed: 'تصویر در دسترس نیست', view: 'بزرگ‌نمایی',
   aboutTitle: 'دربارهٔ بازی', aboutLead: 'بعضی جاها شبیه خاطره‌اند.',
   aboutP: '«مسیر آرام» ماجرایی داستان‌محور با فضاسازی عمیق و هنر پیکسلی است. با ریتم خودت قدم بردار و به جزئیات کوچکی نگاه کن که از گذشتهٔ هر مکان می‌گویند.',
   aboutQ: 'در جایی که آشنا به نظر می‌رسد، تنهایی حس دیگری دارد. گاهی در دل سکوت، همین که ردپایی از دیگری ببینی کافی است تا کمتر احساس تنهایی کنی.',
-  atmosphere: 'حال‌وهوای بازی', atmosphereLead: 'آخرین روشنایی روز.\nسکوت پس از باران.',
-  atmosphereP: 'کمی بیشتر بمان. به نوری نگاه کن که روی لبه‌ای نشسته است، به رنگی آشنا که روزهای ازیادرفته را به خاطرت می‌آورد.',
-  screenshots: 'تصاویر بازی', galleryNote: 'تصاویر رسمی بازی به‌زودی منتشر می‌شوند. این تصویرسازی‌ها موقتی‌اند و محیط واقعی بازی را نشان نمی‌دهند.',
-  lake: 'نیمکتی کنار دریاچه در گرگ‌ومیش', rain: 'چراغ خیابان زیر باران',
-  hills: 'نخستین روشنایی بر فراز تپه‌ها', window: 'پنجره‌ای باز در روشنایی عصر',
+  atmosphere: 'دنیای مسیر آرام', places: 'کاوش در مکان‌ها',
+  lakeLead: 'جایی برای دو نفر.', lakeP: 'چوب دو سر نیمکت از نشستن آدم‌ها صاف شده. از اینجا می‌توانی محو شدن آخرین پرتوهای نور را روی دریاچه تماشا کنی.',
+  gladeLead: 'آن سوی آب.', gladeP: 'کسی سال‌ها پیش اینجا پلی ساخته. خزه تقریباً تمام پلهٔ اول را پوشانده است.',
+  rainLead: 'راه دورتر تا خانه.', rainP: 'خیابان خالی است. از میان باران هنوز روشنایی پنجرهٔ آشپزخانه‌ای به چشم می‌خورد.',
+  lakeside: 'کنار دریاچه', bridge: 'پل جنگلی', street: 'خیابان خلوت',
+  artTitle: 'تصویرسازی‌های بازی', galleryNote: 'این تصویرسازی‌ها حال‌وهوای «مسیر آرام» را به تصویر می‌کشند و نماهایی از خود بازی نیستند.',
+  trail: 'مسافری در مسیر جنگلی زیر پرتوهای طلایی خورشید',
+  station: 'مسافری تنها زیر چراغ ایستگاه قطار کوهستانی',
+  overlook: 'رهگذری رو به دریاچه در غروب آفتاب',
+  sill: 'یک فنجان و کتابی باز کنار پنجرهٔ باران‌خورده',
+  glade: 'پلی چوبی روی جویباری در جنگل آفتابی',
+  lake: 'نیمکتی خالی کنار دریاچه در گرگ‌ومیش', rain: 'بازتاب چراغ خیابان روی جادهٔ خلوت زیر باران',
+  hills: 'طلوع خورشید بر فراز گل‌های وحشی و کوه‌های دوردست', window: 'روشنایی عصر از پنجره‌ای باز',
+  forest: 'راهی باریک به سوی دره‌ای دوردست',
   close: 'بستن', previous: 'تصویر پیشین', next: 'تصویر بعدی',
   features: 'ویژگی‌های بازی', featureLead: 'فرصتی برای پرسه زدن.',
   pace: 'گشت‌وگذار بی‌شتاب', paceP: 'مسیرت را عوض کن، کمی بایست یا برگرد. بگذار کنجکاوی‌ات راه را نشان دهد.',
@@ -51,14 +70,14 @@ const fa = {
   supportB: 'هر حمایتی، حتی کوچک، به ادامه این مسیر کمک می‌کند.',
   supportC: 'ممنون که بخشی از این مسیر هستی.', optional: 'حمایت مالی همیشه اختیاری است.',
   methods: 'روش‌های حمایت', network: 'شبکه', address: 'نشانی کیف پول', copy: 'کپی نشانی',
-  tonWarning: 'برای ارسال تون فقط شبکهٔ TON را در کیف پول خود انتخاب کن.',
-  usdtWarning: 'برای ارسال تتر فقط شبکهٔ ترون (TRC20) را انتخاب کن. ارسال تتر از طریق شبکه‌ای ناسازگار ممکن است باعث از دست رفتن دارایی‌ات شود.',
-  card: 'کارت بانکی ایران', transfer: '', pending: 'تا زمانی که سازنده مشخصات کارت را اعلام کند، امکان کارت‌به‌کارت وجود ندارد.',
+  tonWarning: 'رمزینه را اسکن یا نشانی را کپی کن. فقط تون را روی شبکهٔ TON بفرست. پیش از ارسال، نشانی را در کیف پولت بررسی کن.',
+  usdtWarning: 'رمزینه را اسکن یا نشانی را کپی کن. تتر را فقط روی شبکهٔ ترون (TRC20) بفرست. برای جلوگیری از از دست رفتن دارایی، نشانی و شبکه را بررسی کن.',
+  card: 'کارت بانکی ایران', transfer: 'این روش، انتقال دستی کارت‌به‌کارت است. پیش از واریز، نام صاحب کارت را در برنامهٔ بانکی خود بررسی کن.',
   holder: 'نام صاحب کارت', number: 'شمارهٔ کارت', copyCard: 'کپی شمارهٔ کارت',
   copied: 'نشانی کپی شد', cardCopied: 'شمارهٔ کارت کپی شد',
   copyError: 'کپی انجام نشد. شماره یا نشانی انتخاب‌شده را دستی کپی کن.',
   qrFailed: 'رمزینه در دسترس نیست. از نشانی استفاده کن.',
-  creator: 'دربارهٔ سازنده', by: 'ساخته‌شده با عشق و به‌صورت مستقل توسط ARCKER.',
+  creator: 'دربارهٔ سازنده', by: 'ARCKER',
   developerP: 'آرکر، سازندهٔ مستقل «مسیر آرام»، به هنر پیکسلی و داستان‌هایی دل بسته است که در دل مکان‌های معمولی پنهان‌اند.',
   telegram: 'آرکر در تلگرام', back: 'بازگشت به بالا'
 }
@@ -68,65 +87,113 @@ function t(key) {
 
 // Resolve paths relative to the site for GitHub project pages. Use the image CDN on Netlify.
 const onNetlify = location.hostname.endsWith('.netlify.app')
-const scenes = ['lake', 'rain', 'window', 'hills']
+const scenes = ['station', 'hills', 'sill', 'glade', 'overlook', 'rain', 'trail', 'lake']
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)')
 function loadArt(img, name, width) {
-  const path = 'art/' + name + '.webp'
+  const path = './art/' + name + '.webp'
   img.hidden = false
   img.onerror = () => {
     if (img.getAttribute('src') !== path) {
       img.src = path
       return
     }
-    img.hidden = true
+    img.onerror = null
+    img.alt = t('failed')
     if (img.id === 'large') $('#image-error').hidden = false
-    else if (img.closest('button')) {
-      const label = img.closest('button').querySelector('small')
-      label.dataset.i = 'failed'
-      label.textContent = t('failed')
-    }
   }
-  img.src = onNetlify ? '/.netlify/images?url=/' + path + '&w=' + width + '&fm=webp&q=92' : path
+  img.src = onNetlify ? '/.netlify/images?url=/art/' + name + '.webp&w=' + width + '&fm=webp&q=92' : path
 }
 for (const img of all('[data-art]')) {
-  const width = img.dataset.art === 'forest' ? (innerWidth < 600 ? 1440 : 2200) : 1340
-  loadArt(img, img.dataset.art, width)
+  loadArt(img, img.dataset.art, img.closest('.camera,.land-art') ? 2048 : 1200)
 }
+
+const number = n => n.toLocaleString(language, { minimumIntegerDigits: 2 })
+const frames = all('.camera .frame')
+let opening = 0
+function frameLabel() {
+  const frame = frames[opening].querySelector('img')
+  $('#scene-status').textContent = t(frame.dataset.art || frame.dataset.slide)
+  $('.meter span').textContent = number(opening + 1)
+  $('.meter span:last-child').textContent = number(frames.length)
+  $('.meter').style.setProperty('--progress', (opening + 1) / frames.length)
+}
+function changeOpening(delta) {
+  opening = (opening + delta + frames.length) % frames.length
+  const target = frames[opening]
+  const img = target.querySelector('img')
+  if (!img.hasAttribute('src')) loadArt(img, img.dataset.slide, 2048)
+  const show = () => {
+    if (target !== frames[opening]) return
+    frames.forEach(frame => frame.classList.toggle('active', frame === target))
+    frameLabel()
+  }
+  if (img.complete) show()
+  else img.onload = show
+}
+$('.prev-frame').onclick = () => changeOpening(-1)
+$('.next-frame').onclick = () => changeOpening(1)
+
+function bindViews(buttons, views, stories = []) {
+  function select(index) {
+    buttons.forEach((btn, i) => {
+      btn.setAttribute('aria-pressed', String(index === i))
+      views[i].classList.toggle('active', index === i)
+      if (stories[i]) stories[i].hidden = i !== index
+    })
+  }
+  buttons.forEach((btn, index) => {
+    btn.onclick = () => select(index)
+    if (!stories.length) btn.onpointerenter = e => { if (e.pointerType === 'mouse') select(index) }
+  })
+  select(0)
+}
+bindViews(all('.places button'), all('.land-art .frame'), all('.stories > div'))
+bindViews(all('#features li button'), all('.feature-view img'))
 
 let current = 0
 const fullImage = $('#large')
-function renderScene(index) {
+function renderScene(index, direction = 1) {
   current = (index + scenes.length) % scenes.length
   const name = scenes[current]
-  const format = new Intl.NumberFormat(language)
   $('#image-error').hidden = true
-  $('#caption').textContent = t(name) + ' · ' + t('placeholder')
-  $('#count').textContent = format.format(current + 1) + ' / ' + format.format(scenes.length)
+  $('#caption').textContent = t(name)
+  $('#count').textContent = number(current + 1) + ' / ' + number(scenes.length) + ' · ' + t('artTitle')
   fullImage.alt = t(name)
-  loadArt(fullImage, name, 1340)
-  fullImage.getAnimations().forEach(animation => animation.cancel())
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    fullImage.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 280 })
+  if (!motionQuery.matches) {
+    const previous = fullImage.cloneNode()
+    previous.removeAttribute('id')
+    previous.removeAttribute('alt')
+    previous.setAttribute('aria-hidden', 'true')
+    if (fullImage.naturalWidth) {
+      $('.slide').append(previous)
+      previous.animate([{opacity:1},{opacity:0, transform:'scale(.98)'}], {duration:440}).onfinish = () => previous.remove()
+    }
+    fullImage.getAnimations().forEach(animation => animation.cancel())
+    fullImage.animate([{opacity:0, transform:'translateX(' + (direction * 3) + '%) scale(1.04)'}, {opacity:1, transform:'none'}], {duration:540, easing:'ease-out'})
+    $('#caption').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:450})
   }
+  loadArt(fullImage, name, 2048)
 }
 scenes.forEach((name, index) => {
   const item = document.createElement('button')
-  item.className = 'scene'
-  item.innerHTML = '<img loading="lazy" width="1340" height="745" alt=""><small class="art-label" data-i="placeholder">Placeholder artwork</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg>'
-  item.addEventListener('click', () => {
+  item.className = 'scene reveal-art ' + name
+  item.innerHTML = '<img loading="lazy" width="1340" height="745" alt=""><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg>'
+  item.querySelector('img').dataset.alt = name
+  item.onclick = () => {
     viewer.showModal()
     renderScene(index)
-  })
+  }
   $('#scenes').append(item)
-  loadArt(item.querySelector('img'), name, 800)
+  loadArt(item.querySelector('img'), name, 960)
 })
 $('.dismiss').onclick = () => viewer.close()
-$('.previous').onclick = () => renderScene(current - 1)
+$('.previous').onclick = () => renderScene(current - 1, -1)
 $('.next').onclick = () => renderScene(current + 1)
 viewer.onclick = event => {
   if (event.target.matches('dialog, .stage')) viewer.close()
 }
 function move(physicalDirection) {
-  renderScene(current + physicalDirection * (language === 'fa' ? -1 : 1))
+  renderScene(current + physicalDirection * (language === 'fa' ? -1 : 1), physicalDirection)
 }
 viewer.onkeydown = event => {
   if (event.key === 'ArrowLeft') move(-1)
@@ -175,7 +242,7 @@ for (const wallet of wallets) {
 
 const digits = bankCard.number.replace(/[ -]/g, '')
 if (/^\d{16}$/.test(digits) && bankCard.holder.trim()) {
-  $('#pending').hidden = true
+  $('[data-method=card]').hidden = false
   $('#holder').textContent = bankCard.holder
   $('#bank code').textContent = digits
   $('#bank').hidden = false
@@ -311,16 +378,15 @@ function scrollState() {
     else link.removeAttribute('aria-current')
   }
 }
-window.addEventListener('scroll', scrollState, { passive: true })
+
 window.addEventListener('resize', () => {
-  if (innerWidth > 900) setMenu(false)
+  if (innerWidth > 1060) setMenu(false)
   scrollState()
 })
 
 for (const node of all('[data-i]')) {
   en[node.dataset.i] = node.textContent
 }
-en.atmosphereLead = 'The last light of day.\nThe hush just after rain.'
 for (const node of all('[data-label]')) en[node.dataset.label] = node.getAttribute('aria-label')
 
 function setLanguage(value) {
@@ -332,8 +398,11 @@ function setLanguage(value) {
   for (const node of all('[data-i]')) node.textContent = t(node.dataset.i)
   for (const node of all('[data-label]')) node.setAttribute('aria-label', t(node.dataset.label))
   all('.scene').forEach((button, index) => {
-    button.setAttribute('aria-label', t('view') + ' · ' + t(scenes[index]) + ' · ' + t('placeholder'))
+    button.setAttribute('aria-label', t('view') + ' · ' + t(scenes[index]))
+    button.querySelector('small').textContent = number(index + 1)
   })
+  frameLabel()
+  for (const img of all('[data-alt]')) img.alt = t(img.dataset.alt)
   for (const wallet of wallets) {
     const qr = $('#' + wallet.id + ' img')
     if (qr) qr.alt = (persian ? 'رمزینهٔ نشانی ' : 'Address QR code · ') + wallet.currency + ' · ' + wallet.network

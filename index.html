@@ -14,9 +14,11 @@
   <meta property="og:locale:alternate" content="fa_IR">
   <link rel="icon" href="./pines.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./payments.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./motion.js" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,6 +29,8 @@
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.2 5.6a5.9 5.9 0 0 0-8.2.3 5.9 5.9 0 0 0-8.2-.3C1 8.4 2 12 4.2 14.2L12 21l7.8-6.8C22 12 23 8.4 20.2 5.6Z"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V5q0-2 2-2h11v1"/></symbol>
     <symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.7 3.6c.8-.3 1.4.2 1.2 1.4L19.6 21c-.2 1-1 1.2-1.9.6l-5.1-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.6-8.6c.4-.4-.1-.6-.6-.3L6.6 14l-5.1-1.6c-1.1-.4-1.1-1.1.3-1.7Z"/></symbol>
+    <symbol id="pixel-heart" viewBox="0 0 20 18"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 1H8V3H12V1H18V3H20V9H18V11H16V13H14V15H12V17H8V15H6V13H4V11H2V9H0V3H2ZM3 3V4H2V8H4V10H6V12H8V14H12V12H14V10H16V8H18V4H17V3H13V5H11V7H9V5H7V3Z"/></symbol>
+    <symbol id="pixel-compass" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10 0h4v2h3v2h3v3h2v3h2v4h-2v3h-2v3h-3v2h-3v2h-4v-2H7v-2H4v-3H2v-3H0v-4h2V7h2V4h3V2h3z"/><path fill="#f2ce86" stroke="none" d="M8 4h8v2h2v2h2v8h-2v2h-2v2H8v-2H6v-2H4V8h2V6h2z"/><path fill="currentColor" stroke="none" d="M17 7v3h-1v2h-1v2h-2v1h-2v1H9v1H7v-3h1v-2h1v-2h2V9h2V8h2V7z"/><path stroke="none" fill="#f2ce86" d="M11 11h2v2h-2z"/></symbol>
   </svg>
   <a class="skip button" href="#main" data-i="skip">Skip to content</a>
   <header id="header">
@@ -35,7 +39,9 @@
       <nav id="navigation" data-label="navigation" aria-label="Main navigation">
         <a href="#home" aria-current="location" data-i="home">Home</a>
         <a href="#about" data-i="about">About</a>
+        <a href="#atmosphere" data-i="world">The World</a>
         <a href="#gallery" data-i="gallery">Gallery</a>
+        <a href="#features" data-i="navFeatures">Features</a>
         <a href="#support" data-i="support">Support</a>
         <a href="#developer" data-i="developer">Developer</a>
       </nav>
@@ -55,19 +61,40 @@
 
   <main id="main">
     <section id="home" aria-labelledby="title">
-      <img class="backdrop" data-art="forest" fetchpriority="high" alt="">
+      <div class="viewport" aria-hidden="true">
+        <div class="pan">
+          <div class="camera">
+            <div class="frame trail active">
+              <img class="base" data-art="trail" fetchpriority="high" alt="">
+              <i class="cloud"></i><i class="rays"></i>
+              <i class="mist"></i>
+              <img class="branches" src="./art/layers/boughs.webp" alt="">
+              <img class="ferns" src="./art/layers/ferns.webp" alt="">
+            </div>
+            <div class="frame overlook">
+              <img class="base" data-slide="overlook" alt="">
+              <i class="cloud"></i><i class="water"></i>
+            </div>
+            <div class="frame station">
+              <img class="base" data-slide="station" alt="">
+              <i class="lamp"></i><i class="rainfall"></i>
+            </div>
+            <i class="mist near"></i>
+          </div>
+        </div>
+      </div>
       <div class="sparks" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="intro">
           <h1 id="title" dir="ltr" lang="en">
-            <span class="overline"><i></i>The<i></i></span>
+            <span class="overline"><i></i>THE<i></i></span>
             <img src="./wordmark.svg" width="201" height="38" alt="Quiet Path">
           </h1>
           <p class="tagline"><span data-i="tag1">Sometimes, the quietest paths</span> <span data-i="tag2">lead to the deepest memories.</span></p>
         </div>
         <div class="actions">
-          <a class="button primary" href="#about"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#compass"/></svg><span data-i="explore">Explore the Game</span></a>
-          <a class="button" href="#support"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#heart"/></svg><span data-i="donate">Support the Developer</span></a>
+          <a class="button primary" href="#about"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pixel-compass"/></svg><span data-i="explore">Explore the Game</span></a>
+          <a class="button" href="#support"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pixel-heart"/></svg><span data-i="donate">Support the Developer</span></a>
         </div>
       </div>
       <div class="hero-foot">
@@ -76,9 +103,15 @@
           <span data-i="soundOff">Sound off</span>
         </button>
         <a href="#about" class="scroll" data-label="scroll" aria-label="Scroll to About">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 8 7 8-7m-16 6 8 7 8-7"/></svg>
+          <span data-i="scrollDown">Scroll to explore</span>
+          <svg aria-hidden="true" viewBox="0 0 24 20"><path d="m4 5 8 7 8-7"/><path d="m7 12 5 4 5-4"/></svg>
         </a>
-        <small class="art-label"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#landscape"/></svg><span data-i="placeholder">Placeholder artwork</span></small>
+        <div class="switcher" role="group" data-label="switcher" aria-label="Opening scenes">
+          <button class="icon-button prev-frame" data-label="prevFrame" aria-label="Previous scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="meter" aria-hidden="true" dir="ltr"><span>01</span><i></i><span>03</span></div>
+          <span id="scene-status" class="sr" aria-live="polite"></span>
+          <button class="icon-button next-frame" data-label="nextFrame" aria-label="Next scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -89,27 +122,38 @@
         <p data-i="aboutP">The Quiet Path is an atmospheric, story-driven adventure told in pixel art. Follow a path at your own pace and take in the small details that give a place its history.</p>
         <p data-i="aboutQ">There’s a particular kind of loneliness in a place that feels familiar. And sometimes, in the stillness, a trace of someone else is enough to make you feel less alone.</p>
       </div>
-      <figure class="framed">
-        <img data-art="window" loading="lazy" alt="">
-        <figcaption class="art-label" data-i="placeholder">Placeholder artwork</figcaption>
+      <figure class="framed reveal-art">
+        <img data-art="sill" data-alt="sill" loading="lazy" alt="">
+        <i class="rainfall"></i>
       </figure>
     </section>
 
-    <section id="atmosphere">
-      <img class="backdrop" data-art="hills" loading="lazy" alt="">
-      <div class="wrap">
-        <h2 class="kicker" data-i="atmosphere">The atmosphere</h2>
-        <p class="display" data-i="atmosphereLead">The last light of day.<br>The hush just after rain.</p>
-        <p data-i="atmosphereP">Stay a little longer. Notice how the light catches an edge, how a familiar color brings back a time you thought you’d forgotten.</p>
+    <section id="atmosphere" class="landscape">
+      <div class="land-art" aria-hidden="true">
+        <div class="frame active"><img class="base" data-art="lake" loading="lazy" alt=""><i class="water"></i></div>
+        <div class="frame"><img class="base" data-art="glade" loading="lazy" alt=""><i class="mist"></i></div>
+        <div class="frame"><img class="base" data-art="rain" loading="lazy" alt=""><i class="rainfall"></i></div>
       </div>
-      <small class="art-label" data-i="placeholder">Placeholder artwork</small>
+      <div class="wrap">
+        <h2 class="kicker" data-i="atmosphere">The world of The Quiet Path</h2>
+        <div class="stories" aria-live="polite">
+          <div><p class="display" data-i="lakeLead">A seat for two.</p><p data-i="lakeP">The wood has worn smooth at both ends of the bench. From here, you can watch the last of the light leave the lake.</p></div>
+          <div hidden><p class="display" data-i="gladeLead">Across the water.</p><p data-i="gladeP">Someone built a bridge here long ago. Moss has almost swallowed the first step.</p></div>
+          <div hidden><p class="display" data-i="rainLead">The long way home.</p><p data-i="rainP">The street is empty. A single kitchen window still glows through the rain.</p></div>
+        </div>
+        <div class="places" role="group" data-label="places" aria-label="Explore places">
+          <button aria-pressed="true" data-i="lakeside">Lakeside</button>
+          <button aria-pressed="false" data-i="bridge">Forest bridge</button>
+          <button aria-pressed="false" data-i="street">Quiet street</button>
+        </div>
+      </div>
     </section>
 
     <section id="gallery" class="wrap">
       <h2 class="kicker" data-i="gallery">Gallery</h2>
       <div class="gallery-intro">
-        <p class="display" data-i="screenshots">Game screenshots</p>
-        <p data-i="galleryNote">Official screenshots are coming soon. These illustrations are placeholders and do not show gameplay.</p>
+        <p class="display" data-i="artTitle">Atmosphere art</p>
+        <p data-i="galleryNote">An illustrated collection inspired by The Quiet Path. These scenes do not depict gameplay.</p>
       </div>
       <div class="grid" id="scenes"></div>
     </section>
@@ -118,11 +162,16 @@
       <div>
         <h2 class="kicker" data-i="features">Game features</h2>
         <p class="display" data-i="featureLead">Room to wander.</p>
+        <div class="feature-view reveal-art">
+          <img class="active" data-art="forest" loading="lazy" alt="">
+          <img data-art="hills" loading="lazy" alt="">
+          <img data-art="window" loading="lazy" alt="">
+        </div>
       </div>
       <ul>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#compass"/></svg><div><h3 data-i="pace">Unhurried exploration</h3><p data-i="paceP">Take a detour, pause, or retrace your steps. Let curiosity set the pace.</p></div></li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#landscape"/></svg><div><h3 data-i="pixels">Cinematic pixel art</h3><p data-i="pixelsP">Look past the foreground to distant shapes and layers of light.</p></div></li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#heart"/></svg><div><h3 data-i="story">A story in the surroundings</h3><p data-i="storyP">Discover hints of human connection in the everyday details people leave behind.</p></div></li>
+        <li><button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#compass"/></svg><span><strong data-i="pace">Unhurried exploration</strong><span data-i="paceP">Take a detour, pause, or retrace your steps. Let curiosity set the pace.</span></span></button></li>
+        <li><button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#landscape"/></svg><span><strong data-i="pixels">Cinematic pixel art</strong><span data-i="pixelsP">Look past the foreground to distant shapes and layers of light.</span></span></button></li>
+        <li><button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#heart"/></svg><span><strong data-i="story">A story in the surroundings</strong><span data-i="storyP">Discover hints of human connection in the everyday details people leave behind.</span></span></button></li>
       </ul>
     </section>
 
@@ -140,14 +189,12 @@
           <div class="choices" role="group" data-label="methods" aria-label="Support methods">
             <button data-method="ton" aria-controls="ton" aria-pressed="true" dir="ltr">TON</button>
             <button data-method="usdt" aria-controls="usdt" aria-pressed="false" dir="ltr">USDT <span>(TRC20)</span></button>
-            <button data-method="card" aria-controls="card" aria-pressed="false" data-i="card">Iranian bank card</button>
+            <button hidden data-method="card" aria-controls="card" aria-pressed="false" data-i="card">Iranian bank card</button>
           </div>
           <div id="wallets"></div>
           <section id="card" class="panel" hidden>
-            <h3 lang="fa" dir="rtl">پرداخت با کارت بانکی ایران</h3>
-            <p class="translation" data-i="transfer">This is a manual card-to-card transfer. Check the cardholder’s name in your banking app before sending.</p>
-            <p dir="rtl" lang="fa">این روش، انتقال دستی کارت‌به‌کارت است. پیش از واریز، نام صاحب کارت را در برنامهٔ بانکی خود بررسی کنید.</p>
-            <p id="pending" data-i="pending">Card transfers are unavailable until the creator provides payment details.</p>
+            <h3 data-i="card">Iranian bank card</h3>
+            <p data-i="transfer">Use a manual card-to-card transfer. Check the cardholder’s name in your banking app before sending.</p>
             <div id="bank" hidden>
               <p><span data-i="holder">Cardholder</span> · <bdi id="holder"></bdi></p>
               <p data-i="number">Card number</p>
@@ -160,24 +207,34 @@
       </div>
     </section>
 
-    <section id="developer" class="wrap">
+    <section id="developer">
+      <div class="wrap">
+      <div class="sparks" aria-hidden="true"></div>
       <img src="./pines.svg" width="60" height="54" alt="">
       <h2 class="kicker" data-i="creator">About the creator</h2>
-      <p class="display" data-i="by">An independent creation by ARCKER.</p>
+      <p class="display" data-i="by">ARCKER</p>
       <p data-i="developerP">Behind The Quiet Path is ARCKER, an independent developer drawn to pixel art and the stories ordinary places can tell.</p>
       <a class="button" href="https://t.me/ARCKER" target="_blank" rel="noopener noreferrer" data-label="telegram" aria-label="ARCKER on Telegram">
         <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#telegram"/></svg><bdi dir="ltr">@ARCKER</bdi>
       </a>
+      </div>
     </section>
   </main>
   <footer class="wrap">
-    <span dir="ltr">© ARCKER · The Quiet Path</span>
+    <span dir="ltr">© 2026 ARCKER · THE QUIET PATH</span>
+    <div class="footer-links">
+      <a href="#about" data-i="about">About</a>
+      <a href="#gallery" data-i="gallery">Gallery</a>
+      <a href="#support" data-i="support">Support</a>
+      <a href="https://t.me/ARCKER" target="_blank" rel="noopener noreferrer" data-i="telegramLink">Telegram</a>
+    </div>
     <a href="#home"><span data-i="back">Back to top</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
   </footer>
+  <div class="firefly" aria-hidden="true"></div>
   <dialog id="viewer" aria-labelledby="caption">
     <div class="stage">
       <button class="icon-button dismiss" data-label="close" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
-      <img id="large" alt="">
+      <div class="slide"><img id="large" alt=""></div>
       <span id="image-error" hidden data-i="failed">Image unavailable</span>
       <div class="controls">
         <button class="icon-button previous" data-label="previous" aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
