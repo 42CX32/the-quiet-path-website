@@ -5,4 +5,4 @@ const wallets = [
 ]
 
 // Enable only when the creator supplies both public transfer details.
-const bankCard = { number: '', holder: '' }
+const bankCard = { number: '5022291614781944', holder: 'سید عارف محمودی' }
